@@ -16,15 +16,15 @@ int visited[MAX_VERTICES];
 void init(GraphType *g){
 	int r, c;
 	g->n = 0;
-	for(int r = 0; r < MAX_VERTICES; r++){
-		for(int c = 0; c < MAX_VERTICES; c++){
+	for(r = 0; r < MAX_VERTICES; r++){
+		for(c = 0; c < MAX_VERTICES; c++){
 			g->adj_mat[r][c] = 0;
 		}
 	}
 }
 
 // 정점 삽입 연산
-void insert_vertex(GraphType *p, int v){
+void insert_vertex(GraphType *g, int v){
 	if(((g->n) + 1) > MAX_VERTICES){
 		fprintf(stderr, "그래프 : 정점의 개수 초과");
 		return;
@@ -47,7 +47,7 @@ void dfs_mat(GraphType *g, int v){
 	int w;
 	visited[v] = TRUE;
 	printf("정점 %d -> ", v);
-	for(w = 0; w <. g->n; w++){
+	for(w = 0; w < g->n; w++){
 		if(g->adj_mat[v][w] && !visited[w]){
 			dfs_mat(g,w); // 저ㅇ점 w에서 dfs 새로 시작
 		}

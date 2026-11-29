@@ -56,5 +56,6 @@ int main(){
     // 중위 순회 
     thread_inorder(exp_);
     printf("\n");
+
     return 0;
 }
